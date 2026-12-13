@@ -1,23 +1,20 @@
 """FastAPI entry point for the PDF manual agent."""
 
-import logging
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
 
-import httpx
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from langgraph.errors import GraphRecursionError
-from ollama import ResponseError
 from pydantic import BaseModel, StringConstraints
 
 from rag_agent.agent import DEFAULT_MODEL, Answer, ManualAgent
 from rag_agent.index import DEFAULT_INDEX, DEFAULT_MANUALS, ManualIndex
+from rag_agent.nvidia import NVIDIAServiceError
 
-logger = logging.getLogger(__name__)
 UI_DIR = Path(__file__).resolve().parent / "ui"
 
 
@@ -37,9 +34,7 @@ async def lifespan(app: FastAPI):
         Path(os.getenv("RAG_INDEX_DIR", DEFAULT_INDEX)),
     )
     model = os.getenv("RAG_MODEL", DEFAULT_MODEL)
-    app.state.agent = ManualAgent(
-        index, model, os.getenv("RAG_OLLAMA_URL", "http://127.0.0.1:11434"), top_k
-    )
+    app.state.agent = ManualAgent(index, model, top_k)
     app.state.index = index
     app.state.model = model
     app.state.top_k = top_k
@@ -64,6 +59,7 @@ def health(request: Request) -> dict:
         "indexed_chunks": index.size,
         "index_revision": index.revision,
         "model": request.app.state.model,
+        "embedding_model": index.embedding_model,
         "top_k": request.app.state.top_k,
     }
 
@@ -72,10 +68,7 @@ def health(request: Request) -> dict:
 def ask(request: Request, payload: Question) -> Answer:
     try:
         return request.app.state.agent.ask(payload.question)
-    except (ConnectionError, httpx.RequestError, ResponseError) as exc:
-        logger.warning("Inference unavailable: %s", exc)
-        raise HTTPException(
-            503, "Ollama is unavailable. Check the configured server and model."
-        ) from exc
+    except NVIDIAServiceError as exc:
+        raise HTTPException(503, str(exc)) from exc
     except GraphRecursionError as exc:
         raise HTTPException(502, "The agent reached its tool-call limit.") from exc

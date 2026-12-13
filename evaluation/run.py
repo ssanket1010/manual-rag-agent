@@ -7,11 +7,14 @@ import platform
 import re
 import statistics
 import time
+import unicodedata
 from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
+
+HYPHENS = str.maketrans({"‐": "-", "‑": "-"})
 
 
 def evaluate(client: httpx.Client, case: dict) -> dict:
@@ -32,6 +35,9 @@ def evaluate(client: httpx.Client, case: dict) -> dict:
         )
     else:
         result = response.json()
+        normalized_answer = unicodedata.normalize("NFKC", result["answer"]).translate(
+            HYPHENS
+        )
         retrieved = {
             f"[{hit['source']} p.{hit['page']}]" for hit in result["retrieved"]
         }
@@ -47,7 +53,7 @@ def evaluate(client: httpx.Client, case: dict) -> dict:
                 not result["abstained"]
                 and expected <= set(result["citations"])
                 and all(
-                    re.search(pattern, result["answer"], re.IGNORECASE)
+                    re.search(pattern, normalized_answer, re.IGNORECASE)
                     for pattern in case["patterns"]
                 )
                 if expected

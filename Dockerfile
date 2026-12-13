@@ -5,14 +5,10 @@ COPY --from=uv /uv /usr/local/bin/uv
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     UV_PYTHON_DOWNLOADS=never \
-    RAG_OLLAMA_URL=http://host.docker.internal:11434 \
     RAG_INDEX_DIR=/app/.chroma \
     PATH="/app/.venv/bin:$PATH"
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends libgomp1 \
-    && rm -rf /var/lib/apt/lists/* \
-    && useradd --create-home --uid 10001 rag \
+RUN useradd --create-home --uid 10001 rag \
     && mkdir -p /app/.chroma \
     && chown -R rag:rag /app
 

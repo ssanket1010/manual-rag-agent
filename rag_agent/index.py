@@ -6,14 +6,16 @@ from pathlib import Path
 
 import chromadb
 from chromadb.config import Settings
-from fastembed import TextEmbedding
+from langchain_nvidia_ai_endpoints import NVIDIAEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from pydantic import BaseModel
 from pypdf import PdfReader
 
+from rag_agent.nvidia import nvidia_request, require_api_key
+
 DEFAULT_MANUALS = "output/pdf"
 DEFAULT_INDEX = ".chroma"
-EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
+DEFAULT_EMBEDDING_MODEL = "nvidia/nemotron-3.5-embed-1b"
 
 
 class Passage(BaseModel):
@@ -29,6 +31,8 @@ class Passage(BaseModel):
 
 class ManualIndex:
     def __init__(self, pdf_dir: Path, index_dir: Path):
+        require_api_key()
+        self.embedding_model = os.getenv("RAG_EMBED_MODEL", DEFAULT_EMBEDDING_MODEL)
         paths = sorted(
             path
             for path in pdf_dir.rglob("*")
@@ -41,7 +45,9 @@ class ManualIndex:
             for number, path in enumerate(paths, 1)
         }
 
-        digest = hashlib.sha256(f"manual-rag/{EMBEDDING_MODEL}/900/120/v1".encode())
+        digest = hashlib.sha256(
+            f"manual-rag/nvidia/{self.embedding_model}/900/120/v1".encode()
+        )
         for path in paths:
             digest.update(path.relative_to(pdf_dir).as_posix().encode() + b"\0")
             with path.open("rb") as file:
@@ -56,12 +62,8 @@ class ManualIndex:
             configuration={"hnsw": {"space": "cosine"}},
             embedding_function=None,
         )
-        self.embedder = TextEmbedding(
-            model_name=EMBEDDING_MODEL,
-            cache_dir=os.getenv(
-                "FASTEMBED_CACHE_PATH", str(index_dir / "embedding-cache")
-            ),
-            threads=2,
+        self.embedder = NVIDIAEmbeddings(
+            model=self.embedding_model, truncate="END", timeout=30, max_batch_size=16
         )
         expected = (self.collection.metadata or {}).get("indexed_chunks")
         if expected is None or self.collection.count() != expected:
@@ -90,12 +92,10 @@ class ManualIndex:
                     f"{source} has no extractable text. OCR it before indexing."
                 )
 
-        for start in range(0, len(records), 64):
-            ids, documents, metadatas = zip(*records[start : start + 64], strict=True)
-            vectors = [
-                vector.tolist()
-                for vector in self.embedder.passage_embed(list(documents))
-            ]
+        for start in range(0, len(records), 16):
+            ids, documents, metadatas = zip(*records[start : start + 16], strict=True)
+            with nvidia_request("document embedding"):
+                vectors = self.embedder.embed_documents(list(documents))
             self.collection.upsert(
                 ids=list(ids),
                 documents=list(documents),
@@ -105,7 +105,8 @@ class ManualIndex:
         self.collection.modify(metadata={"indexed_chunks": len(records)})
 
     def search(self, query: str, top_k: int) -> list[Passage]:
-        vector = next(self.embedder.query_embed(query)).tolist()
+        with nvidia_request("query embedding"):
+            vector = self.embedder.embed_query(query)
         hits = self.collection.query(
             query_embeddings=[vector],
             n_results=min(self.size, top_k),

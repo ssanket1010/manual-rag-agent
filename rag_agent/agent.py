@@ -6,14 +6,16 @@ from decimal import Decimal
 from typing import Annotated, Literal
 
 from langchain.agents import create_agent
+from langchain.agents.middleware import wrap_model_call
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_core.tools import ToolException, tool
-from langchain_ollama import ChatOllama
+from langchain_nvidia_ai_endpoints import ChatNVIDIA
 from pydantic import BaseModel, Field
 
 from rag_agent.index import ManualIndex, Passage
+from rag_agent.nvidia import nvidia_request
 
-DEFAULT_MODEL = "qwen3:4b-instruct-2507-q4_K_M"
+DEFAULT_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b"
 ABSTAIN = "I could not find that information in the indexed manuals."
 CITATION = re.compile(r"\[\s*(D\d+P\d+)\s*\]", re.IGNORECASE)
 NUMBER = Annotated[Decimal, Field(ge=-1_000_000_000, le=1_000_000_000)]
@@ -92,8 +94,14 @@ TOOL_EXAMPLES = [
 ]
 
 
+@wrap_model_call
+def handle_nvidia_chat_error(request, handler):
+    with nvidia_request("chat"):
+        return handler(request)
+
+
 class ManualAgent:
-    def __init__(self, index: ManualIndex, model: str, base_url: str, top_k: int):
+    def __init__(self, index: ManualIndex, model: str, top_k: int):
         self.index = index
 
         @tool(response_format="content_and_artifact")
@@ -131,17 +139,18 @@ class ManualAgent:
 
         self.search = search_manuals
         self.graph = create_agent(
-            ChatOllama(
+            ChatNVIDIA(
                 model=model,
-                base_url=base_url,
                 temperature=0,
-                seed=42,
-                num_ctx=4096,
-                num_predict=256,
-                client_kwargs={"timeout": 60.0},
+                max_completion_tokens=640,
+                model_kwargs={"reasoning_budget": 256}
+                if model == DEFAULT_MODEL
+                else {},
+                timeout=30,
             ),
             tools=[search_manuals, calculate, convert_units],
             system_prompt=SYSTEM_PROMPT,
+            middleware=[handle_nvidia_chat_error],
         )
 
     def ask(self, question: str) -> Answer:

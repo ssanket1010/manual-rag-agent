@@ -1,0 +1,1056 @@
+{
+  "evaluated_at_utc": "2026-12-13T10:36:49+00:00",
+  "client_platform": "Darwin arm64",
+  "service": {
+    "status": "ok",
+    "indexed_chunks": 10,
+    "index_revision": "a9e64f4c271474b9b44d87fe",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "embedding_model": "nvidia/nemotron-3.5-embed-1b",
+    "top_k": 3
+  },
+  "dataset": "questions.jsonl",
+  "case_counts": {
+    "manual": 30,
+    "convert_units": 3,
+    "calculate": 3,
+    "unsupported": 4
+  },
+  "summary": {
+    "questions": 40,
+    "request_errors": 0,
+    "retrieval_hits": 36,
+    "retrieval_eligible": 36,
+    "retrieval_hit_rate": 1.0,
+    "correct_answers": 38,
+    "answer_accuracy": 0.95,
+    "required_tool_used": 39,
+    "latency_ms": {
+      "median": 2596.89,
+      "p95": 4541.9,
+      "mean": 2723.3
+    },
+    "by_category": {
+      "calculate": {
+        "questions": 3,
+        "correct": 3,
+        "required_tool_used": 2
+      },
+      "convert_units": {
+        "questions": 3,
+        "correct": 3,
+        "required_tool_used": 3
+      },
+      "manual": {
+        "questions": 30,
+        "correct": 28,
+        "required_tool_used": 30
+      },
+      "unsupported": {
+        "questions": 4,
+        "correct": 4,
+        "required_tool_used": 4
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "q01",
+      "category": "manual",
+      "question": "What voltage and current type does the charging dock need?",
+      "reference_answer": "24 V DC.",
+      "expected_evidence": [
+        "[mica-operator.pdf p.1]"
+      ],
+      "answer": "The charging dock requires a 24 V DC power supply. [mica-operator.pdf p.1]",
+      "citations": [
+        "[mica-operator.pdf p.1]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.1]",
+        "[mica-operator.pdf p.3]",
+        "[mica-operator.pdf p.4]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 2292.25
+    },
+    {
+      "id": "q02",
+      "category": "manual",
+      "question": "How much room should be left ahead of the charging dock?",
+      "reference_answer": "At least 45 cm.",
+      "expected_evidence": [
+        "[mica-operator.pdf p.1]"
+      ],
+      "answer": "The specified clearance is 45 cm. [mica-operator.pdf p.1]",
+      "citations": [
+        "[mica-operator.pdf p.1]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.1]",
+        "[mica-operator.pdf p.4]",
+        "[mica-service.pdf p.3]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 2471.17
+    },
+    {
+      "id": "q03",
+      "category": "manual",
+      "question": "What should the dock light do during a normal charge?",
+      "reference_answer": "Pulse blue.",
+      "expected_evidence": [
+        "[mica-operator.pdf p.1]"
+      ],
+      "answer": "During normal charging, the dock light pulses blue. [mica-operator.pdf p.1]",
+      "citations": [
+        "[mica-operator.pdf p.1]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.1]",
+        "[mica-operator.pdf p.4]",
+        "[mica-service.pdf p.2]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 3514.03
+    },
+    {
+      "id": "q04",
+      "category": "manual",
+      "question": "How heavy a load can the robot carry, including the tray insert?",
+      "reference_answer": "1.2 kg.",
+      "expected_evidence": [
+        "[mica-operator.pdf p.2]"
+      ],
+      "answer": "The robot can carry a maximum payload of 1.2 kg, including the tray insert. [mica-operator.pdf p.2]",
+      "citations": [
+        "[mica-operator.pdf p.2]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.2]",
+        "[mica-service.pdf p.3]",
+        "[mica-service.pdf p.4]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 1956.9
+    },
+    {
+      "id": "q05",
+      "category": "manual",
+      "question": "What is the speed cap in Training Mode?",
+      "reference_answer": "0.25 m/s.",
+      "expected_evidence": [
+        "[mica-operator.pdf p.2]"
+      ],
+      "answer": "The speed cap in Training Mode is 0.25 m/s. [mica-operator.pdf p.2]",
+      "citations": [
+        "[mica-operator.pdf p.2]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.2]",
+        "[mica-operator.pdf p.3]",
+        "[mica-service.pdf p.2]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 1760.01
+    },
+    {
+      "id": "q06",
+      "category": "manual",
+      "question": "What is the steepest ramp allowed for bench transport?",
+      "reference_answer": "8 degrees.",
+      "expected_evidence": [
+        "[mica-operator.pdf p.2]"
+      ],
+      "answer": "The steepest ramp allowed for bench transport is 8 degrees. [mica-operator.pdf p.2]",
+      "citations": [
+        "[mica-operator.pdf p.2]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.2]",
+        "[mica-service.pdf p.2]",
+        "[mica-service.pdf p.4]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 2461.68
+    },
+    {
+      "id": "q07",
+      "category": "manual",
+      "question": "What Wi-Fi name should I look for during initial setup?",
+      "reference_answer": "MICA-SETUP.",
+      "expected_evidence": [
+        "[mica-operator.pdf p.3]"
+      ],
+      "answer": "I could not find that information in the indexed manuals.",
+      "citations": [],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.1]",
+        "[mica-operator.pdf p.3]",
+        "[mica-service.pdf p.2]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": false,
+      "latency_ms": 3712.91
+    },
+    {
+      "id": "q08",
+      "category": "manual",
+      "question": "Which TCP port does the local operator console use?",
+      "reference_answer": "8088.",
+      "expected_evidence": [
+        "[mica-operator.pdf p.3]"
+      ],
+      "answer": "The local operator console uses TCP port 8088. [mica-operator.pdf p.3]",
+      "citations": [
+        "[mica-operator.pdf p.3]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.3]",
+        "[mica-operator.pdf p.4]",
+        "[mica-operator.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 2506.85
+    },
+    {
+      "id": "q09",
+      "category": "manual",
+      "question": "How long can the console sit idle before it locks?",
+      "reference_answer": "12 minutes.",
+      "expected_evidence": [
+        "[mica-operator.pdf p.3]"
+      ],
+      "answer": "The console locks after 12 minutes of inactivity. [mica-operator.pdf p.4]",
+      "citations": [
+        "[mica-operator.pdf p.4]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.3]",
+        "[mica-operator.pdf p.4]",
+        "[mica-service.pdf p.4]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": false,
+      "latency_ms": 2834.2
+    },
+    {
+      "id": "q10",
+      "category": "manual",
+      "question": "What problem does code D07 indicate?",
+      "reference_answer": "The dock contacts are obstructed.",
+      "expected_evidence": [
+        "[mica-operator.pdf p.4]"
+      ],
+      "answer": "Code D07 indicates that the dock contacts are obstructed. [mica-operator.pdf p.4]",
+      "citations": [
+        "[mica-operator.pdf p.4]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.1]",
+        "[mica-operator.pdf p.4]",
+        "[mica-service.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 2620.19
+    },
+    {
+      "id": "q11",
+      "category": "manual",
+      "question": "What does S14 tell the operator?",
+      "reference_answer": "The edge sensor window is blocked.",
+      "expected_evidence": [
+        "[mica-operator.pdf p.4]"
+      ],
+      "answer": "Code S14 tells the operator that the edge sensor window is blocked. The window is located on the underside near the front bumper. [mica-operator.pdf p.4]",
+      "citations": [
+        "[mica-operator.pdf p.4]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.3]",
+        "[mica-operator.pdf p.4]",
+        "[mica-operator.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 3484.47
+    },
+    {
+      "id": "q12",
+      "category": "manual",
+      "question": "What condition raises W22?",
+      "reference_answer": "A wheel encoder is disconnected.",
+      "expected_evidence": [
+        "[mica-operator.pdf p.4]"
+      ],
+      "answer": "W22 is raised when the wheel encoder is disconnected. [mica-operator.pdf p.4]",
+      "citations": [
+        "[mica-operator.pdf p.4]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.4]",
+        "[mica-service.pdf p.2]",
+        "[mica-service.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 3028.74
+    },
+    {
+      "id": "q13",
+      "category": "manual",
+      "question": "What file format is used when exporting diagnostic logs?",
+      "reference_answer": "JSON Lines (JSONL).",
+      "expected_evidence": [
+        "[mica-operator.pdf p.5]"
+      ],
+      "answer": "Diagnostic logs are exported in JSONL (JSON Lines) format. [mica-operator.pdf p.5]",
+      "citations": [
+        "[mica-operator.pdf p.5]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.5]",
+        "[mica-service.pdf p.4]",
+        "[mica-service.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 2942.3
+    },
+    {
+      "id": "q14",
+      "category": "manual",
+      "question": "How many days of diagnostics does the unit keep locally?",
+      "reference_answer": "14 days.",
+      "expected_evidence": [
+        "[mica-operator.pdf p.5]"
+      ],
+      "answer": "The unit retains local diagnostic logs for 14 days. [mica-operator.pdf p.5]",
+      "citations": [
+        "[mica-operator.pdf p.5]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.5]",
+        "[mica-service.pdf p.4]",
+        "[mica-service.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 1748.06
+    },
+    {
+      "id": "q15",
+      "category": "manual",
+      "question": "Which firmware version is this operator guide written for?",
+      "reference_answer": "2.4.1.",
+      "expected_evidence": [
+        "[mica-operator.pdf p.5]"
+      ],
+      "answer": "This operator guide is written for firmware version 2.4.1. [mica-operator.pdf p.5]",
+      "citations": [
+        "[mica-operator.pdf p.5]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.3]",
+        "[mica-operator.pdf p.4]",
+        "[mica-operator.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 2931.71
+    },
+    {
+      "id": "q16",
+      "category": "manual",
+      "question": "At what operating-hour interval should I check the wheels?",
+      "reference_answer": "Every 50 operating hours.",
+      "expected_evidence": [
+        "[mica-service.pdf p.1]"
+      ],
+      "answer": "The wheels should be inspected every 50 operating hours. [mica-service.pdf p.1]",
+      "citations": [
+        "[mica-service.pdf p.1]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.4]",
+        "[mica-service.pdf p.1]",
+        "[mica-service.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 3463.4
+    },
+    {
+      "id": "q17",
+      "category": "manual",
+      "question": "What torque should be applied to the wheel fasteners?",
+      "reference_answer": "0.8 N·m.",
+      "expected_evidence": [
+        "[mica-service.pdf p.1]"
+      ],
+      "answer": "The specified torque is 0.8 N m. [mica-service.pdf p.1]",
+      "citations": [
+        "[mica-service.pdf p.1]"
+      ],
+      "retrieved_evidence": [
+        "[mica-service.pdf p.1]",
+        "[mica-service.pdf p.3]",
+        "[mica-service.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 1930.13
+    },
+    {
+      "id": "q18",
+      "category": "manual",
+      "question": "How often is a fresh dust filter due under normal classroom use?",
+      "reference_answer": "Every 120 operating hours.",
+      "expected_evidence": [
+        "[mica-service.pdf p.1]"
+      ],
+      "answer": "The dust filter should be replaced every 120 operating hours under normal classroom use. [mica-service.pdf p.1]",
+      "citations": [
+        "[mica-service.pdf p.1]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.1]",
+        "[mica-service.pdf p.1]",
+        "[mica-service.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 2072.31
+    },
+    {
+      "id": "q19",
+      "category": "manual",
+      "question": "What battery level is recommended when storing a unit long term?",
+      "reference_answer": "55 percent.",
+      "expected_evidence": [
+        "[mica-service.pdf p.2]"
+      ],
+      "answer": "The recommended battery charge for long‑term storage is 55 percent. [mica-service.pdf p.2]",
+      "citations": [
+        "[mica-service.pdf p.2]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.1]",
+        "[mica-service.pdf p.2]",
+        "[mica-service.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 1875.23
+    },
+    {
+      "id": "q20",
+      "category": "manual",
+      "question": "What is the upper temperature limit for storage?",
+      "reference_answer": "35 degrees Celsius.",
+      "expected_evidence": [
+        "[mica-service.pdf p.2]"
+      ],
+      "answer": "The upper storage temperature limit is 35 °C. [mica-service.pdf p.2]",
+      "citations": [
+        "[mica-service.pdf p.2]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.2]",
+        "[mica-operator.pdf p.5]",
+        "[mica-service.pdf p.2]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 1591.97
+    },
+    {
+      "id": "q21",
+      "category": "manual",
+      "question": "How long after reconnecting the battery should the technician wait before diagnostics?",
+      "reference_answer": "90 seconds.",
+      "expected_evidence": [
+        "[mica-service.pdf p.2]"
+      ],
+      "answer": "The technician should wait 90 seconds after reconnecting the battery before starting diagnostics. [mica-service.pdf p.2]",
+      "citations": [
+        "[mica-service.pdf p.2]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.5]",
+        "[mica-service.pdf p.2]",
+        "[mica-service.pdf p.4]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 2873.76
+    },
+    {
+      "id": "q22",
+      "category": "manual",
+      "question": "What is the center-to-center distance between the fixture's locating pins?",
+      "reference_answer": "160 mm.",
+      "expected_evidence": [
+        "[mica-service.pdf p.3]"
+      ],
+      "answer": "The center‑to‑center distance between the fixture's locating pins is 160 mm. [mica-service.pdf p.3]",
+      "citations": [
+        "[mica-service.pdf p.3]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.1]",
+        "[mica-service.pdf p.3]",
+        "[mica-service.pdf p.4]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 2606.37
+    },
+    {
+      "id": "q23",
+      "category": "manual",
+      "question": "How wide is the chassis with accessories removed?",
+      "reference_answer": "280 mm.",
+      "expected_evidence": [
+        "[mica-service.pdf p.3]"
+      ],
+      "answer": "The bare chassis is 280 mm wide (with accessories removed). [mica-service.pdf p.3]",
+      "citations": [
+        "[mica-service.pdf p.3]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.1]",
+        "[mica-operator.pdf p.2]",
+        "[mica-service.pdf p.3]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 1153.14
+    },
+    {
+      "id": "q24",
+      "category": "manual",
+      "question": "What is the length of the standard service tether?",
+      "reference_answer": "1.5 m.",
+      "expected_evidence": [
+        "[mica-service.pdf p.3]"
+      ],
+      "answer": "The standard service tether is 1.5 m long. [mica-service.pdf p.3]",
+      "citations": [
+        "[mica-service.pdf p.3]"
+      ],
+      "retrieved_evidence": [
+        "[mica-service.pdf p.1]",
+        "[mica-service.pdf p.3]",
+        "[mica-service.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 2892.42
+    },
+    {
+      "id": "q25",
+      "category": "manual",
+      "question": "At what frequency are maintenance diagnostic samples collected?",
+      "reference_answer": "10 Hz.",
+      "expected_evidence": [
+        "[mica-service.pdf p.4]"
+      ],
+      "answer": "The diagnostics recorder samples at 10 Hz. [mica-service.pdf p.4]",
+      "citations": [
+        "[mica-service.pdf p.4]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.5]",
+        "[mica-service.pdf p.1]",
+        "[mica-service.pdf p.4]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 2303.57
+    },
+    {
+      "id": "q26",
+      "category": "manual",
+      "question": "How long does the bench self-test take?",
+      "reference_answer": "3 minutes.",
+      "expected_evidence": [
+        "[mica-service.pdf p.4]"
+      ],
+      "answer": "The bench self‑test takes 3 minutes. [mica-service.pdf p.4]",
+      "citations": [
+        "[mica-service.pdf p.4]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.2]",
+        "[mica-operator.pdf p.5]",
+        "[mica-service.pdf p.4]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 1589.87
+    },
+    {
+      "id": "q27",
+      "category": "manual",
+      "question": "What finish and color should the edge-sensor calibration target have?",
+      "reference_answer": "Matte white.",
+      "expected_evidence": [
+        "[mica-service.pdf p.4]"
+      ],
+      "answer": "The edge‑sensor calibration target should be matte white. [mica-service.pdf p.4]",
+      "citations": [
+        "[mica-service.pdf p.4]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.4]",
+        "[mica-service.pdf p.3]",
+        "[mica-service.pdf p.4]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 2472.84
+    },
+    {
+      "id": "q28",
+      "category": "manual",
+      "question": "Which part number should I order for the standard intake filter?",
+      "reference_answer": "MF-210.",
+      "expected_evidence": [
+        "[mica-service.pdf p.5]"
+      ],
+      "answer": "The standard intake filter part number is MF‑210. [mica-service.pdf p.5]",
+      "citations": [
+        "[mica-service.pdf p.5]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.4]",
+        "[mica-service.pdf p.1]",
+        "[mica-service.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 1600.76
+    },
+    {
+      "id": "q29",
+      "category": "manual",
+      "question": "What is the replacement wheel module's order code?",
+      "reference_answer": "MW-044.",
+      "expected_evidence": [
+        "[mica-service.pdf p.5]"
+      ],
+      "answer": "The replacement wheel module's order code is **MW‑044** (see [mica-service.pdf p.5]).",
+      "citations": [
+        "[mica-service.pdf p.5]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.4]",
+        "[mica-service.pdf p.1]",
+        "[mica-service.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 1355.76
+    },
+    {
+      "id": "q30",
+      "category": "manual",
+      "question": "How long should the signed service paperwork be kept?",
+      "reference_answer": "18 months.",
+      "expected_evidence": [
+        "[mica-service.pdf p.5]"
+      ],
+      "answer": "The signed service paperwork should be kept for 18 months. [mica-service.pdf p.5]",
+      "citations": [
+        "[mica-service.pdf p.5]"
+      ],
+      "retrieved_evidence": [
+        "[mica-service.pdf p.1]",
+        "[mica-service.pdf p.3]",
+        "[mica-service.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 2587.4
+    },
+    {
+      "id": "q31",
+      "category": "convert_units",
+      "question": "Express the minimum dock clearance in millimeters.",
+      "reference_answer": "450 mm.",
+      "expected_evidence": [
+        "[mica-operator.pdf p.1]"
+      ],
+      "answer": "The minimum dock clearance is 450 mm. [mica-operator.pdf p.1]",
+      "citations": [
+        "[mica-operator.pdf p.1]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.1]",
+        "[mica-operator.pdf p.4]",
+        "[mica-service.pdf p.3]"
+      ],
+      "tool_calls": [
+        "search_manuals",
+        "convert_units"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 2225.19
+    },
+    {
+      "id": "q32",
+      "category": "convert_units",
+      "question": "How many centimeters wide is the bare chassis?",
+      "reference_answer": "28 cm.",
+      "expected_evidence": [
+        "[mica-service.pdf p.3]"
+      ],
+      "answer": "The bare chassis is 28 cm wide. [mica-service.pdf p.3]",
+      "citations": [
+        "[mica-service.pdf p.3]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.1]",
+        "[mica-operator.pdf p.2]",
+        "[mica-service.pdf p.3]"
+      ],
+      "tool_calls": [
+        "search_manuals",
+        "convert_units"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 3445.57
+    },
+    {
+      "id": "q33",
+      "category": "convert_units",
+      "question": "Give the bench self-test duration in seconds.",
+      "reference_answer": "180 seconds.",
+      "expected_evidence": [
+        "[mica-service.pdf p.4]"
+      ],
+      "answer": "The bench self-test duration is 180 seconds. [mica-service.pdf p.4]",
+      "citations": [
+        "[mica-service.pdf p.4]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.2]",
+        "[mica-operator.pdf p.5]",
+        "[mica-service.pdf p.4]"
+      ],
+      "tool_calls": [
+        "search_manuals",
+        "convert_units"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 4541.9
+    },
+    {
+      "id": "q34",
+      "category": "calculate",
+      "question": "Assume the operating-hours counter starts at zero. What will it read at the third scheduled wheel inspection?",
+      "reference_answer": "150 operating hours.",
+      "expected_evidence": [
+        "[mica-service.pdf p.1]"
+      ],
+      "answer": "The counter will read 150 operating hours. [mica-service.pdf p.1]",
+      "citations": [
+        "[mica-service.pdf p.1]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.4]",
+        "[mica-service.pdf p.1]",
+        "[mica-service.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": false,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 1777.13
+    },
+    {
+      "id": "q35",
+      "category": "calculate",
+      "question": "If I lay four standard service tethers end to end, what is their combined length in meters?",
+      "reference_answer": "6 m.",
+      "expected_evidence": [
+        "[mica-service.pdf p.3]"
+      ],
+      "answer": "Four standard service tethers laid end to end total 6 m. [mica-service.pdf p.3]",
+      "citations": [
+        "[mica-service.pdf p.3]"
+      ],
+      "retrieved_evidence": [
+        "[mica-service.pdf p.1]",
+        "[mica-service.pdf p.3]",
+        "[mica-service.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals",
+        "calculate"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 2831.65
+    },
+    {
+      "id": "q36",
+      "category": "calculate",
+      "question": "At the Training Mode speed cap, how many meters would the robot travel in 20 seconds at constant speed?",
+      "reference_answer": "5 m.",
+      "expected_evidence": [
+        "[mica-operator.pdf p.2]"
+      ],
+      "answer": "At the Training Mode speed cap of 0.25 m/s, the robot would travel 5 meters in 20 seconds. [mica-operator.pdf p.2]",
+      "citations": [
+        "[mica-operator.pdf p.2]"
+      ],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.2]",
+        "[mica-operator.pdf p.3]",
+        "[mica-service.pdf p.4]"
+      ],
+      "tool_calls": [
+        "search_manuals",
+        "calculate"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": true,
+      "correct": true,
+      "latency_ms": 3528.68
+    },
+    {
+      "id": "q37",
+      "category": "unsupported",
+      "question": "What is the robot's Bluetooth pairing PIN?",
+      "reference_answer": "I could not find that information in the indexed manuals.",
+      "expected_evidence": [],
+      "answer": "I could not find that information in the indexed manuals.",
+      "citations": [],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.1]",
+        "[mica-operator.pdf p.3]",
+        "[mica-operator.pdf p.4]",
+        "[mica-operator.pdf p.5]",
+        "[mica-service.pdf p.2]",
+        "[mica-service.pdf p.3]"
+      ],
+      "tool_calls": [
+        "search_manuals",
+        "search_manuals",
+        "search_manuals",
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": null,
+      "correct": true,
+      "latency_ms": 6136.54
+    },
+    {
+      "id": "q38",
+      "category": "unsupported",
+      "question": "What is the factory Wi-Fi password for MICA-SETUP?",
+      "reference_answer": "I could not find that information in the indexed manuals.",
+      "expected_evidence": [],
+      "answer": "I could not find that information in the indexed manuals.",
+      "citations": [],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.3]",
+        "[mica-operator.pdf p.4]",
+        "[mica-operator.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": null,
+      "correct": true,
+      "latency_ms": 2817.76
+    },
+    {
+      "id": "q39",
+      "category": "unsupported",
+      "question": "What is the maximum torque of the wheel drive motor?",
+      "reference_answer": "I could not find that information in the indexed manuals.",
+      "expected_evidence": [],
+      "answer": "I could not find that information in the indexed manuals.",
+      "citations": [],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.2]",
+        "[mica-service.pdf p.1]",
+        "[mica-service.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": null,
+      "correct": true,
+      "latency_ms": 2951.01
+    },
+    {
+      "id": "q40",
+      "category": "unsupported",
+      "question": "What is the recommended minimum humidity for long-term storage?",
+      "reference_answer": "I could not find that information in the indexed manuals.",
+      "expected_evidence": [],
+      "answer": "I could not find that information in the indexed manuals.",
+      "citations": [],
+      "retrieved_evidence": [
+        "[mica-operator.pdf p.5]",
+        "[mica-service.pdf p.1]",
+        "[mica-service.pdf p.2]",
+        "[mica-service.pdf p.4]",
+        "[mica-service.pdf p.5]"
+      ],
+      "tool_calls": [
+        "search_manuals",
+        "search_manuals",
+        "search_manuals",
+        "search_manuals"
+      ],
+      "required_tool_used": true,
+      "retrieval_hit": null,
+      "correct": true,
+      "latency_ms": 6042.21
+    }
+  ]
+}
