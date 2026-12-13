@@ -1,6 +1,6 @@
 # Manual RAG Agent
 
-Ask questions about technical PDF manuals through a FastAPI service. A LangChain agent searches a local Chroma index, cites PDF pages, and uses numeric tools when an answer requires a calculation. The included Mica bench robot is fictional, and its operator and service guides are bundled in [output/pdf](output/pdf).
+Ask questions about technical PDF manuals through the browser UI or FastAPI. A LangChain agent searches a local Chroma index, cites PDF pages, and uses numeric tools when an answer requires a calculation. The included Mica bench robot is fictional, and its operator and service guides are bundled in [output/pdf](output/pdf).
 
 ```mermaid
 flowchart LR
@@ -16,18 +16,19 @@ flowchart LR
 
 ## Run locally
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Ollama](https://ollama.com/download). Start Ollama with `ollama serve` in a separate terminal if it is not already running.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Ollama](https://ollama.com/download). Start Ollama with `ollama serve` in a separate terminal if it is not already running. From the repository root, pull the model and start the app.
 
 ```bash
 ollama pull qwen3:4b-instruct-2507-q4_K_M
 uv sync --locked
-uv run --locked python -m rag_agent.index
 uv run --locked uvicorn rag_agent.api:app
 ```
 
-The API builds the index at startup if needed. The explicit indexing command is useful when checking a new corpus. First-time setup downloads the chat model and the [BGE Small English embedding model](https://huggingface.co/BAAI/bge-small-en-v1.5). Embedding and inference run locally after setup.
+Open the [browser UI](http://127.0.0.1:8000/) and ask a question. The UI shows the answer, expandable excerpts from cited PDF pages, and the tools used. The same FastAPI process serves the page and the API.
 
-Open [Swagger UI](http://127.0.0.1:8000/docs) or send a request.
+The API builds the index at startup if needed. Run `uv run --locked python -m rag_agent.index` to index a corpus ahead of time. First-time setup needs internet access for the chat model and the [BGE Small English embedding model](https://huggingface.co/BAAI/bge-small-en-v1.5). No API keys are needed, and embedding and inference run locally after setup.
+
+For direct API access, open [Swagger UI](http://127.0.0.1:8000/docs) or send a request.
 
 ```bash
 curl -fsS http://127.0.0.1:8000/ask \
@@ -39,7 +40,7 @@ The response includes the answer, an abstention flag, page citations such as `[m
 
 ## Run in Docker
 
-With the Ollama model already pulled on the host, build and run the API. The named volume stores the index and embedding cache across container runs.
+With the Ollama model already pulled on the host, build and run the app. The named volume stores the index and embedding cache across container runs. Open the [browser UI](http://127.0.0.1:8000/) after startup.
 
 ```bash
 docker build -t manual-rag-agent .

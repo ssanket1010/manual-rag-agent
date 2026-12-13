@@ -8,6 +8,8 @@ from typing import Annotated
 
 import httpx
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from langgraph.errors import GraphRecursionError
 from ollama import ResponseError
 from pydantic import BaseModel, StringConstraints
@@ -16,6 +18,7 @@ from rag_agent.agent import DEFAULT_MODEL, Answer, ManualAgent
 from rag_agent.index import DEFAULT_INDEX, DEFAULT_MANUALS, ManualIndex
 
 logger = logging.getLogger(__name__)
+UI_DIR = Path(__file__).resolve().parent / "ui"
 
 
 class Question(BaseModel):
@@ -44,6 +47,12 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Manual RAG Agent", version="0.1.0", lifespan=lifespan)
+app.mount("/ui", StaticFiles(directory=UI_DIR), name="ui")
+
+
+@app.get("/", include_in_schema=False)
+def home() -> FileResponse:
+    return FileResponse(UI_DIR / "index.html")
 
 
 @app.get("/health")

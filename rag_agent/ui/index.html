@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5fb">
+  <title>Manual RAG Agent</title>
+  <link rel="stylesheet" href="/ui/styles.css">
+  <script type="module" src="/ui/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/">Manual RAG Agent</a>
+      <a class="doc-link" href="/docs">API docs <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-heading">
+      <h1 id="page-heading">Ask the manuals<span>.</span></h1>
+      <p>Ask a question about your PDFs and see the pages behind the answer.</p>
+      <p class="index-status" id="index-status" role="status">Checking the index…</p>
+    </section>
+    <div class="workspace">
+      <div class="main-column">
+        <form id="ask-form" class="card composer">
+          <label for="question">Your question</label>
+          <textarea id="question" name="question" rows="3" maxlength="2000" required
+            placeholder="What would you like to know?"></textarea>
+          <div class="form-actions">
+            <p class="request-status" id="request-status" role="status"></p>
+            <button class="ask-button" id="ask-button" type="submit">
+              <span id="ask-label">Ask the agent</span><span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </form>
+        <section class="card result" id="result" aria-labelledby="result-heading" hidden>
+          <h2 id="result-heading">Answer</h2>
+          <p id="answer" class="answer"></p>
+        </section>
+        <p class="card error" id="error" role="alert" hidden></p>
+      </div>
+      <aside class="side-column" aria-label="Example questions and answer references">
+        <section class="card examples" aria-labelledby="examples-heading">
+          <h2 id="examples-heading">Try a question</h2>
+          <ul id="examples">
+            <li><button type="button">What does code D07 indicate?</button></li>
+            <li><button type="button">Express the minimum dock clearance in millimeters.</button></li>
+            <li><button type="button">At the Training Mode speed cap, how many meters would the robot travel in 20 seconds at constant speed?</button></li>
+          </ul>
+        </section>
+        <section class="card references" id="references" aria-labelledby="sources-heading" hidden>
+          <h2 id="sources-heading">Sources</h2>
+          <div id="sources"></div>
+          <div id="tools" class="tools" hidden>
+            <h3>Tools used</h3>
+            <ul id="tool-list"></ul>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
