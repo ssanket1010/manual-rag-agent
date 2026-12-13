@@ -30,6 +30,8 @@ uv run --locked uvicorn rag_agent.api:app
 
 Open the [browser UI](http://127.0.0.1:8000/) and ask a question. The UI shows the answer, expandable excerpts from cited PDF pages, and the tools used. The same FastAPI process serves the page and the API.
 
+To add a manual, choose **Upload a PDF**, select a text-based PDF up to 20 MiB, and click **Upload PDF**. The app indexes the new file immediately and keeps its searchable text and page references in Chroma across restarts. NVIDIA receives the extracted text to build embeddings. For image-only scans, run OCR before uploading.
+
 The API builds the index at startup if needed. Run `uv run --locked python -m rag_agent.index` to index a corpus ahead of time. NVIDIA receives PDF passages during indexing, and receives questions and retrieved excerpts while answering. Chroma stores the index on your machine. The app needs internet access and consumes NVIDIA API quota. [Chat endpoint](https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3-5-lightning-30b-a3b-infer) · [Embedding endpoint](https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3_5-embed-1b-infer)
 
 For direct API access, open [Swagger UI](http://127.0.0.1:8000/docs) or send a request.

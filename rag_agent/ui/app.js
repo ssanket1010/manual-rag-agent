@@ -7,6 +7,11 @@ const requestStatus = byId("request-status");
 const result = byId("result");
 const references = byId("references");
 const error = byId("error");
+const uploadForm = byId("upload-form");
+const pdfInput = byId("pdf-file");
+const uploadButton = byId("upload-button");
+const uploadStatus = byId("upload-status");
+const uploadError = byId("upload-error");
 
 const toolNames = {
   search_manuals: "Manual search",
@@ -19,10 +24,13 @@ async function checkIndex() {
     const response = await fetch("/health");
     if (!response.ok) throw new Error();
     const { indexed_chunks: chunks } = await response.json();
-    indexStatus.textContent = `Index ready · ${chunks} ${chunks === 1 ? "passage" : "passages"}`;
-    indexStatus.dataset.ready = "true";
+    indexStatus.textContent = chunks
+      ? `Index ready · ${chunks} ${chunks === 1 ? "passage" : "passages"}`
+      : "Upload a PDF to start";
+    indexStatus.dataset.ready = String(chunks > 0);
   } catch {
     indexStatus.textContent = "Index unavailable";
+    indexStatus.dataset.ready = "false";
   }
 }
 
@@ -115,6 +123,46 @@ form.addEventListener("submit", async (event) => {
   } finally {
     askButton.disabled = false;
     byId("ask-label").textContent = "Ask the agent";
+  }
+});
+
+uploadForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (uploadButton.disabled || !pdfInput.files.length) return;
+  uploadError.hidden = true;
+  uploadStatus.hidden = true;
+  const file = pdfInput.files[0];
+  if (!file.name.toLowerCase().endsWith(".pdf") || file.size > 20 * 1024 * 1024) {
+    uploadError.textContent = "Choose a PDF that is no larger than 20 MiB.";
+    uploadError.hidden = false;
+    return;
+  }
+
+  const body = new FormData(uploadForm);
+  pdfInput.disabled = true;
+  uploadButton.disabled = true;
+  uploadButton.textContent = "Indexing…";
+  uploadStatus.textContent = `Indexing ${file.name}…`;
+  uploadStatus.hidden = false;
+  try {
+    const response = await fetch("/upload", { method: "POST", body });
+    const data = await response.json().catch(() => null);
+    if (!response.ok || !data) {
+      throw new Error(typeof data?.detail === "string" ? data.detail : "The upload failed. Try again.");
+    }
+    uploadStatus.textContent = data.already_indexed
+      ? `${data.filename} is already searchable.`
+      : `${data.filename} is ready. You can ask about it now.`;
+    uploadForm.reset();
+    await checkIndex();
+  } catch (failure) {
+    uploadStatus.hidden = true;
+    uploadError.textContent = failure.message;
+    uploadError.hidden = false;
+  } finally {
+    pdfInput.disabled = false;
+    uploadButton.disabled = false;
+    uploadButton.textContent = "Upload PDF";
   }
 });
 

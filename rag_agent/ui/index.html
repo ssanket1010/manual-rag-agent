@@ -40,7 +40,16 @@
         </section>
         <p class="card error" id="error" role="alert" hidden></p>
       </div>
-      <aside class="side-column" aria-label="Example questions and answer references">
+      <aside class="side-column" aria-label="Manuals and answer references">
+        <form id="upload-form" class="card upload" aria-labelledby="upload-heading" enctype="multipart/form-data">
+          <h2 id="upload-heading">Upload a PDF</h2>
+          <label for="pdf-file">Choose a PDF manual</label>
+          <input id="pdf-file" name="file" type="file" accept=".pdf,application/pdf" aria-describedby="upload-help" required>
+          <p id="upload-help">Text-based PDFs up to 20 MiB. NVIDIA processes the text for search.</p>
+          <button class="upload-button" id="upload-button" type="submit">Upload PDF</button>
+          <p id="upload-status" class="upload-status" role="status" hidden></p>
+          <p id="upload-error" class="upload-error" role="alert" hidden></p>
+        </form>
         <section class="card examples" aria-labelledby="examples-heading">
           <h2 id="examples-heading">Try a question</h2>
           <ul id="examples">

@@ -102,18 +102,16 @@ def handle_nvidia_chat_error(request, handler):
 
 class ManualAgent:
     def __init__(self, index: ManualIndex, model: str, top_k: int):
-        self.index = index
-
         @tool(response_format="content_and_artifact")
         def search_manuals(
             query: Annotated[str, Field(min_length=1, max_length=2000)],
         ) -> tuple[str, list[dict]]:
             """Find relevant PDF excerpts using keywords and identifiers from the manual question."""
             passages = index.search(query, top_k)
-            excerpts = "\n\n".join(
-                f"[{index.reference_id(hit)}]\n{hit.text}" for hit in passages
-            )
-            return excerpts, [hit.model_dump() for hit in passages]
+            excerpts = "\n\n".join(f"[{hit.reference}]\n{hit.text}" for hit in passages)
+            return excerpts, [
+                {**hit.model_dump(), "reference": hit.reference} for hit in passages
+            ]
 
         @tool
         def calculate(operation: OPERATION, left: NUMBER, right: NUMBER) -> str:
@@ -191,7 +189,7 @@ class ManualAgent:
         ]
         last = state["messages"][-1]
         answer = last.text.strip() if isinstance(last, AIMessage) else ""
-        available = {self.index.reference_id(hit): hit.citation for hit in retrieved}
+        available = {hit.reference: hit.citation for hit in retrieved}
         references = list(
             dict.fromkeys(match.upper() for match in CITATION.findall(answer))
         )

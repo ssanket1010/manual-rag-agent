@@ -134,6 +134,33 @@ button { cursor: pointer; }
 .ask-button:disabled { cursor: wait; background: #6b56ac; }
 .ask-button span:last-child { font-size: 1.1rem; line-height: 1; }
 
+.upload label { display: block; margin-bottom: 6px; font-size: .85rem; font-weight: 680; }
+.upload input { width: 100%; max-width: 100%; color: var(--subtle); font: inherit; font-size: .8rem; }
+.upload input::file-selector-button {
+  padding: 8px 10px;
+  margin-right: 7px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fcfbff;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.upload p { margin: 10px 0 0; color: var(--subtle); font-size: .8rem; line-height: 1.5; overflow-wrap: anywhere; }
+.upload-button {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 1px solid #d7cbfa;
+  border-radius: 8px;
+  background: #efeafb;
+  color: var(--accent-dark);
+  font-size: .85rem;
+  font-weight: 700;
+}
+.upload-button:hover { background: #e8defc; }
+.upload-button:disabled { cursor: wait; opacity: .7; }
+.upload .upload-error { color: #8a2334; }
+
 .examples ul, .tools ul { margin: 0; padding: 0; list-style: none; }
 .examples li + li { border-top: 1px solid var(--line); }
 .examples li button {
