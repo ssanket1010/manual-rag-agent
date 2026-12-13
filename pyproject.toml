@@ -1,0 +1,19 @@
+[project]
+name = "manual-rag-agent"
+version = "0.1.0"
+description = "A tool-calling agent for technical PDF manuals"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "chromadb>=1.1,<2",
+    "fastembed>=0.7,<1",
+    "fastapi>=0.119,<1",
+    "httpx>=0.28,<1",
+    "langchain>=1.0,<2",
+    "langchain-ollama>=1.0,<2",
+    "langchain-text-splitters>=1.0,<2",
+    "pypdf>=6.0,<7",
+    "uvicorn>=0.38,<1",
+]
+
+[tool.uv]
+package = false
